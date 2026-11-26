@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ДЗ — Селекторы и приоритеты CSS</title>
+
+  <style>
+    /* Базовый сброс */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #f0f4f8;
+      padding: 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 40px;
+      align-items: center;
+    }
+
+    /* ===== ЗАДАНИЕ 1: Система кнопок ===== */
+    .btn {
+      padding: 12px 24px;
+      font-size: 15px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.1s ease;
+    }
+
+    .btn-primary {
+      background: #3182ce;
+      color: #fff;
+    }
+    .btn-primary:hover {
+      background: #2b6cb0;
+    }
+
+    .btn-secondary {
+      background: #e2e8f0;
+      color: #1a202c;
+    }
+    .btn-secondary:hover {
+      background: #cbd5e0;
+    }
+
+    /* ===== ЗАДАНИЕ 2: Меню ===== */
+    .nav {
+      display: flex;
+      gap: 10px;
+      background: #1a202c;
+      padding: 10px 16px;
+      border-radius: 10px;
+    }
+
+    .nav-link {
+      color: #cbd5e0;
+      text-decoration: none;
+      padding: 8px 14px;
+      border-radius: 6px;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+    .nav-link:hover {
+      background: #2d3748;
+      color: #fff;
+    }
+    .nav-link.active {
+      background: #3182ce;
+      color: #fff;
+      font-weight: bold;
+    }
+
+    /* ===== ЗАДАНИЕ 3: Специфичность вместо !important ===== */
+    /* «Плохо»: было бы .card p { color: gray !important; } */
+    /* «Хорошо»: используем более специфичный селектор без !important */
+    .card .card-text {
+      color: #2b6cb0;
+      font-weight: bold;
+    }
+
+    .card {
+      background: #fff;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+      width: 320px;
+    }
+
+    /* Простое правило-конкурент, которое перекрывается специфичностью */
+    .card-text {
+      color: gray;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Задание 1 -->
+  <div style="display:flex; gap:12px;">
+    <button class="btn btn-primary">Primary</button>
+    <button class="btn btn-secondary">Secondary</button>
+  </div>
+
+  <!-- Задание 2 -->
+  <nav class="nav">
+    <a href="#" class="nav-link active">Главная</a>
+    <a href="#" class="nav-link">О нас</a>
+    <a href="#" class="nav-link">Контакты</a>
+  </nav>
+
+  <!-- Задание 3 -->
+  <div class="card">
+    <p class="card-text">Этот текст синий и жирный — благодаря специфичности, а не !important.</p>
+  </div>
+
+</body>
+</html>
